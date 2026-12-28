@@ -5,11 +5,19 @@
 ![JSP](https://img.shields.io/badge/JSP-JSTL%203.0-7ca58e)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4b7f8a)
 ![Tomcat](https://img.shields.io/badge/Tomcat-11-d9a56f)
-![Build](https://github.com/iailzy/campus-psychology-system/actions/workflows/ci.yml/badge.svg)
+![Build](https://github.com/iailzy/javaee-cd-2025-24110741073-liziyi/actions/workflows/ci.yml/badge.svg)
 
 “心屿”是一套面向高校学生、心理咨询师和心理中心管理员的心理支持系统。
 
 项目采用经典 MVC 分层，强调隐私保护、风险筛查、匿名表达和温暖可信赖的桌面端体验。
+
+## 课程信息
+
+- 题目：校园心理咨询预约与匿名树洞
+- 抽题编号：DS. 41C
+- 学号：24110741073
+- 姓名：李子依
+- 仓库：`javaee-cd-2025-24110741073-liziyi`
 
 ## 功能
 
@@ -63,7 +71,16 @@ Browser
   -> JSP + JSTL View
 ```
 
-详细设计见 [docs/system-design.md](docs/system-design.md)。
+课程文档：
+
+- [需求规格说明书](docs/需求/需求规格说明书.md)
+- [架构设计说明书](docs/设计/架构设计说明书.md)
+- [数据库设计说明书](docs/设计/数据库设计说明书.md)
+- [接口清单](docs/设计/接口清单.md)
+- [架构决策记录 ADR](docs/设计/ADR.md)
+- [测试用例集](docs/测试/测试用例集.md)
+- [测试报告](docs/测试/测试报告.md)
+- [缺陷登记与回归记录](docs/测试/缺陷登记与回归记录.md)
 
 ## 项目结构
 
@@ -79,8 +96,12 @@ src/main/webapp/
   assets/         CSS、JS、图片和图标
   WEB-INF/views/  JSP 与公共布局
 src/test/         JUnit 5 单元测试
-database/         完整建库脚本和增量迁移
-docs/             设计文档与项目截图
+db/               完整建库脚本和增量迁移
+docs/需求/        需求规格、用例图和验收标准
+docs/设计/        架构、数据库、接口和 ADR
+docs/测试/        测试用例、测试报告和缺陷回归
+docs/screenshots/ 公开界面截图
+AI_LOG.md         AI 协作记录
 ```
 
 ## 界面预览
@@ -102,10 +123,10 @@ docs/             设计文档与项目截图
 ### 1. 初始化数据库
 
 ```powershell
-mysql -u root -p < database/campus_psychology.sql
+mysql -u root -p < db/campus_psychology.sql
 ```
 
-已有旧数据库时，按编号执行 `database/migrations/` 中尚未应用的脚本。
+已有旧数据库时，按编号执行 `db/migrations/` 中尚未应用的脚本。
 
 ### 2. 配置数据库密码
 
@@ -200,6 +221,12 @@ mvn test
 心理测评和咨询记录属于敏感信息。本项目用于课程设计与功能演示，不构成医疗诊断。正式部署前应补充 HTTPS、访问审计、数据备份、字段加密、隐私授权和个人信息删除机制。
 
 如出现明确的自伤或伤人风险，应优先联系校园心理中心、辅导员、急救服务或心理援助热线。
+
+## AI 工具使用声明
+
+本项目在需求梳理、架构评审、代码实现与审查、测试设计、缺陷修复和文档润色过程中使用了 Codex AI 辅助。所有 AI 生成的代码与文档均经过人工审查、修改，并在本地完成构建、测试和页面验证。
+
+详细协作过程、提示要点、产出摘要和采纳修改情况见 [AI_LOG.md](AI_LOG.md)。
 
 ## License
 

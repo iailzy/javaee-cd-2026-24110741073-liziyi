@@ -5,7 +5,6 @@
 ![JSP](https://img.shields.io/badge/JSP-JSTL%203.0-7ca58e)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4b7f8a)
 ![Tomcat](https://img.shields.io/badge/Tomcat-11-d9a56f)
-![Build](https://github.com/iailzy/javaee-cd-2026-24110741073-liziyi/actions/workflows/ci.yml/badge.svg)
 
 “心屿”是一套面向高校学生、心理咨询师和心理中心管理员的心理支持系统。
 

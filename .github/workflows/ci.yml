@@ -12,6 +12,45 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate commit messages
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            commit_range="${PR_BASE_SHA}..${PR_HEAD_SHA}"
+          elif [[ -n "${BEFORE_SHA:-}" && "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            commit_range="${BEFORE_SHA}..${GITHUB_SHA}"
+          else
+            commit_range=""
+          fi
+
+          if [[ -n "$commit_range" ]]; then
+            mapfile -t commits < <(git rev-list --reverse --no-merges "$commit_range")
+          else
+            mapfile -t commits < <(git rev-list --max-count=1 HEAD)
+          fi
+
+          if [[ ${#commits[@]} -eq 0 ]]; then
+            echo "No non-merge commits to validate."
+            exit 0
+          fi
+
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+          for sha in "${commits[@]}"; do
+            message_file="$tmp_dir/$sha.txt"
+            git log -1 --format=%B "$sha" > "$message_file"
+            echo "Checking ${sha:0:7}: $(git log -1 --format=%s "$sha")"
+            bash scripts/check-commit-message.sh "$message_file"
+          done
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4

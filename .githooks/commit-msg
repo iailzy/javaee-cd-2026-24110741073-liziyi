@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+message_file="${1:-}"
+if [[ -z "$message_file" ]]; then
+  echo "commit-msg hook: 缺少提交信息文件路径" >&2
+  exit 1
+fi
+
+repo_root="$(git rev-parse --show-toplevel)"
+exec bash "$repo_root/scripts/check-commit-message.sh" "$message_file"

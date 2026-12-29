@@ -102,6 +102,8 @@ docs/需求/        需求规格、用例图和验收标准
 docs/设计/        架构、数据库、接口和 ADR
 docs/测试/        测试用例、测试报告和缺陷回归
 docs/screenshots/ 公开界面截图
+scripts/          提交信息校验脚本
+.githooks/        Git 提交钩子
 AI_LOG.md         AI 协作记录
 .gitmessage       提交信息规范模板
 ```

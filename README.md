@@ -81,6 +81,7 @@ Browser
 - [测试报告](docs/测试/测试报告.md)
 - [缺陷登记与回归记录](docs/测试/缺陷登记与回归记录.md)
 - [AI 协作记录](AI_LOG.md)
+- [提交信息规范](CONTRIBUTING.md#提交信息规范)
 
 ## 项目结构
 
@@ -102,6 +103,7 @@ docs/设计/        架构、数据库、接口和 ADR
 docs/测试/        测试用例、测试报告和缺陷回归
 docs/screenshots/ 公开界面截图
 AI_LOG.md         AI 协作记录
+.gitmessage       提交信息规范模板
 ```
 
 ## 界面预览

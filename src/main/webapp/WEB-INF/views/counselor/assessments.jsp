@@ -91,7 +91,7 @@
                                     <c:if test="${not empty selected.assignedCounselorName}">
                                         <p class="muted text-small">当前负责人：<c:out value="${selected.assignedCounselorName}"/></p>
                                     </c:if>
-                                    <form action="${pageContext.request.contextPath}/counselor/assessments" method="post">
+                                    <form action="${pageContext.request.contextPath}/counselor/assessment/follow-up" method="post">
                                         <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
                                         <input type="hidden" name="assessmentId" value="${selected.id}">
                                         <label class="field">

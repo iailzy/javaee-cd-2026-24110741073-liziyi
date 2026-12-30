@@ -52,6 +52,9 @@ jobs:
             bash scripts/check-commit-message.sh "$message_file"
           done
 
+      - name: Verify controller routes
+        run: bash scripts/verify-controller-routes.sh
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:

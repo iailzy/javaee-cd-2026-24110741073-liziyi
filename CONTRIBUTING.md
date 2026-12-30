@@ -79,6 +79,17 @@ Linux 和 macOS 克隆仓库后首次启用时，如文件没有执行权限，�
 chmod +x .githooks/commit-msg scripts/check-commit-message.sh
 ```
 
+### 提交前自查清单
+
+- [ ] 提交标题符合 `<模块>: <动作>`，且不是 `update`、`fix` 等笼统描述。
+- [ ] 提交正文写明修改内容、原因或验证方式。
+- [ ] 一个提交只处理一个明确主题。
+- [ ] 接口或路由变化已同步 `docs/设计/接口清单.md`，并运行 `bash scripts/verify-controller-routes.sh`。
+- [ ] 数据库字段或约束变化已增加迁移脚本并更新数据库设计说明。
+- [ ] 提交前运行 `mvn test`；交付前运行 `mvn clean package`。
+- [ ] 未提交数据库密码、真实个人信息、Token、私钥或真实咨询内容。
+- [ ] AI 参与内容已同步记录到 `AI_LOG.md`，且经过人工审查修改。
+
 提交前请确认一个提交只处理一个明确主题。
 
 ## 隐私

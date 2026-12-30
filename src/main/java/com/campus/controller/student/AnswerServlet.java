@@ -18,7 +18,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @WebServlet("/student/assessment")
-public class AssessmentServlet extends BaseServlet {
+public class AnswerServlet extends BaseServlet {
     private final AssessmentDAO assessmentDAO = new AssessmentDAO();
     private final NotificationService notificationService = new NotificationService();
 

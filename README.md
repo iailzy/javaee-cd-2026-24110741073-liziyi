@@ -82,6 +82,7 @@ Browser
 - [缺陷登记与回归记录](docs/测试/缺陷登记与回归记录.md)
 - [AI 协作记录](AI_LOG.md)
 - [提交信息规范](CONTRIBUTING.md#提交信息规范)
+- [第二轮评语整改说明](docs/评审/第二轮评语整改说明.md)
 
 ## 项目结构
 
@@ -184,6 +185,16 @@ http://localhost:8080/campus_psychology_system/
 ```
 
 IDEA 中请将应用上下文配置为 `/campus_psychology_system`。
+
+### 5. IDEA 本地运行步骤
+
+1. 使用 IDEA 打开项目根目录，等待 Maven 完成依赖导入。
+2. 在 `Run/Debug Configurations` 中新增 `Tomcat Server -> Local`，选择 Tomcat 11。
+3. 在 `Deployment` 中添加 `campus-psychology-system:war exploded`，将 Application context 设置为 `/campus_psychology_system`。
+4. 推荐在运行配置的 Environment variables 中设置 `DB_PASSWORD=你的MySQL密码`，或使用第 2 步中的本机私有配置文件。
+5. 启动 Tomcat，访问 `http://localhost:8080/campus_psychology_system/`。
+
+如果出现 `Access denied for user 'root'@'localhost' (using password: NO)`，请检查 IDEA 运行配置是否继承了 `DB_PASSWORD`，以及 `C:\Users\你的用户名\.campus-psychology\db.properties` 是否包含正确密码。该文件允许 UTF-8 BOM，加载器会自动处理。
 
 ## 演示账号
 
